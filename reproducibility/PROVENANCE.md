@@ -244,9 +244,12 @@ The title page now shows the chair line and the compile date, the declaration
 is the unmodified template text, and an acknowledgements page was added. None
 of these contain measured values. The R19 files listed above and the earlier
 figure files remain in the development repository's `thesis_final/images/` but
-are no longer included in the thesis and are not shipped here. This repository
-ships `thesis_final/images/` with the five R20 PDFs, `fig_cad_frame_example.png`
-and `uni-logo.png`.
+are no longer included in the thesis and are not shipped here. Up to tag `v1.1`
+this repository shipped `thesis_final/images/` with the five R20 PDFs,
+`fig_cad_frame_example.png` and `uni-logo.png`, together with the LaTeX sources.
+Later versions no longer track `thesis_final/`; the sources and figure files
+remain available at tag `v1.1` and in the `v1.1` release download. The hashes
+in this file still identify the figures included in the thesis.
 
 ## 8. Normal-bag response-loss study (validation only)
 

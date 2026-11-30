@@ -53,7 +53,7 @@ Where the numbers come from:
 - Dense routing, temporal grounding and coverage: `artifacts/stage2/evidence/temporal_system_v1/summary.json`, in the evidence bundle
 - Bootstrap intervals: [`reproducibility/evidence/bootstrap_v1/bootstrap_cis.json`](reproducibility/evidence/bootstrap_v1/bootstrap_cis.json)
 - Per-run validation and test evaluations: `artifacts/stage2/eval/<run_tag>/`, in the evidence bundle
-- Thesis figures: `artifacts/thesis_figures/phase6/` in the bundle, and the final ones in [`thesis_final/images/`](thesis_final/images/)
+- Thesis figures: `artifacts/thesis_figures/phase6/` in the bundle; the final print-size figures are identified by SHA-256 hash in [`reproducibility/PROVENANCE.md`](reproducibility/PROVENANCE.md)
 
 [`reproducibility/PROVENANCE.md`](reproducibility/PROVENANCE.md) lists the SHA-256 hashes of every input and output behind these numbers, with the recorded command that produced each.
 
@@ -90,7 +90,6 @@ Configs behind the reported runs (all in `stage2_class/configs/`):
 - `configs/`: the shared Stage 0/1 config.
 - `data/ucf_crime/splits/`: the official UCF-Crime split lists and the fixed split used in the thesis.
 - `reproducibility/`: provenance and environment records, evidence copies (including the bootstrap intervals), the frozen temporal protocol, and the recorded source for the prototype-distance check.
-- `thesis_final/`: LaTeX sources of the thesis (`thesis.tex`, chapters, front matter, `bibliography.bib`) and the figures it includes.
 - `run_dispatch_pipeline.sh`: the Stage 2 workflow for one seed (evaluation bags, training, validation evaluation).
 
 ## Installation
@@ -119,7 +118,7 @@ sha256sum -c SHA256SUMS
 tar -xzf thesis-evidence-core-v1.tar.gz
 ```
 
-The bundle was built before the final revision, so it doesn't have the bootstrap output or the print-size revision figures. The bootstrap intervals are mirrored under `reproducibility/evidence/bootstrap_v1/` and the figures are in `thesis_final/images/`. None of the verifiers below needs them. What the bundle does contain:
+The bundle was built before the final revision, so it doesn't have the bootstrap output or the print-size revision figures. The bootstrap intervals are mirrored under `reproducibility/evidence/bootstrap_v1/` and the figures are identified by hash in `reproducibility/PROVENANCE.md`. None of the verifiers below needs them. What the bundle does contain:
 - the clip index and the LoRA-adapted feature store for all 1,900 videos;
 - the LoRA checkpoint, the normal prototypes and the teacher scores;
 - the temporal test annotations;
@@ -163,17 +162,6 @@ cp reproducibility/recorded_sources/m27_train_dispatch_mil.py stage2_class/src/t
 python -B utils/verify_teacher_ablation_evidence.py   # PASS: 12 runs, 84 artifacts, 48 recomputed metrics
 git checkout stage2_class/src/train/m27_train_dispatch_mil.py
 ```
-
-## Building the thesis
-
-The sources are in `thesis_final/`. You need `lualatex` and `biber` (both in TeX Live), but not the evidence bundle.
-
-```bash
-cd thesis_final
-latexmk -lualatex thesis.tex
-```
-
-If `latexmk` stops after creating the `chapters/` and `includes/` output folders, run it a second time. That happens when `-outdir` points to a new directory. The title-page date is the compile date, so build the PDF on the day it is handed in. The build is 93 pages without overfull boxes.
 
 ## Running the model on a UCF-Crime video
 
