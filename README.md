@@ -111,7 +111,7 @@ All commands below are run from the repository root with this environment active
 
 No large file is stored in Git. Three things are needed, depending on what you want to do.
 
-The evidence bundle is `thesis-evidence-core-v1.tar.gz` (0.35 GB, about 0.5 GB unpacked). It is attached to the [`v1.1` release of this repository](https://github.com/PranavMaheshwari06/Weakly-supervised-Video-Anomaly-Detection/releases/tag/v1.1) together with `SHA256SUMS`. The release tag is `v1.1` while the archive name still says `v1`; they are the same bundle. The repository is private, so the download needs a GitHub account with access (or `gh release download v1.1`). Put both files at the repository root and unpack the archive there. It restores the original paths under `artifacts/`, `data/ucf_crime/` and `legacy/`, all of which Git ignores.
+The evidence bundle is `thesis-evidence-core-v1.tar.gz` (0.35 GB, about 0.5 GB unpacked). It is attached to the [`v1.1` release of this repository](https://github.com/PranavMaheshwari06/Weakly-supervised-Video-Anomaly-Detection/releases/tag/v1.1) together with `SHA256SUMS`. The release tag is `v1.1` while the archive name still says `v1`; they are the same bundle. The repository and the release are public, so both files can be downloaded from the release page without an account (or with `gh release download v1.1`). Put both files at the repository root and unpack the archive there. It restores the original paths under `artifacts/`, `data/ucf_crime/` and `legacy/`, all of which Git ignores.
 
 ```bash
 sha256sum -c SHA256SUMS
