@@ -10,8 +10,7 @@ The goal of this stage is **not model training**, but to ensure that:
 - raw videos are correctly organized and validated,
 - train / validation / test splits are well-defined and leak-free,
 - videos are decoded in a consistent temporal format,
-- fixed-length clips are explicitly defined,
-- and model-ready tensors can be loaded end-to-end without ambiguity.
+- and fixed-length clips are explicitly defined.
 
 All later stages of the thesis pipeline (feature extraction, memory modeling, MIL training, evaluation) rely on the **data contract** established here.
 
@@ -89,19 +88,15 @@ This layout mirrors the dataset semantics and avoids any implicit assumptions.
 
 ## 4. Overview of Stage 0 Pipeline
 
-Stage 0 is divided into **five focused sub-stages**, each validated independently:
+Stage 0 is divided into **three focused sub-stages**:
 
     Raw Videos
     ↓
-    Stage 0.1 — Dataset Indexing
+    Stage 0.1 — Train / Validation / Test Split Construction
     ↓
-    Stage 0.2 — Train / Validation / Test Split Construction
+    Stage 0.2 — Video Decoding
     ↓
-    Stage 0.3 — Video Decoding
-    ↓
-    Stage 0.4 — Clip Index Construction
-    ↓
-    Stage 0.5 — End-to-End Dataloader Sanity Check
+    Stage 0.3 — Clip Index Construction
 
 
 
@@ -109,25 +104,7 @@ Each stage produces explicit artifacts reused downstream.
 
 ---
 
-## 5. Stage 0.1 — Dataset Indexing
-
-**File:** `ucf_paths.py`
-
-### Purpose
-- Validate that all expected folders exist
-- Enumerate `.mp4` files deterministically
-- Associate folder names with semantic labels
-- Verify dataset integrity once, upfront
-
-### Outcome
-- Total indexed videos: **1900**
-- Folder-based grouping used consistently across the pipeline
-
-This prevents silent mismatches between dataset structure and later training logic.
-
----
-
-## 6. Stage 0.2 — Train / Validation / Test Split Construction
+## 5. Stage 0.1 — Train / Validation / Test Split Construction
 
 **File:** `split_builder.py`
 
@@ -165,7 +142,7 @@ Final counts:
 
 ---
 
-## 7. Stage 0.3 — Video Decoding
+## 6. Stage 0.2 — Video Decoding
 
 **File:** `video_decode.py`
 
@@ -187,11 +164,9 @@ Define a **single, consistent decoding procedure** for all later stages.
 - Fixed temporal scale is standard in video representation learning
 - Enables consistent clip duration across videos
 
-A separate sanity script verifies decoding correctness before proceeding.
-
 ---
 
-## 8. Stage 0.4 — Clip Index Construction
+## 7. Stage 0.3 — Clip Index Construction
 
 **File:** `clip_index.py`
 
@@ -225,35 +200,7 @@ This index is a **superset**. Later stages sample from it; they do not load all 
 
 ---
 
-## 9. Stage 0.5 — End-to-End Dataloader Sanity Check
-
-**Files:**
-- `src/data_loader.py` (the one-off check script is not part of this repository)
-
-### Purpose
-Prove that the entire preprocessing pipeline works end-to-end.
-
-### What Is Verified
-- split files load correctly
-- clip indices align with decoded frames
-- clip slicing is valid
-- spatial transforms are correct
-- final tensors match model expectations
-
-### Final Clip Format
-    shape: (3, 16, 224, 224)
-    dtype: torch.float32
-    range: [0, 1]
-
-
-
-
-
-Only a few clips are sampled. This stage is a **sanity gate**, not a training step.
-
----
-
-## 10. Why Stage 0 Is Critical
+## 8. Why Stage 0 Is Critical
 
 Stage 0 ensures:
 - no hidden data leakage,
@@ -265,7 +212,7 @@ While many papers assume these steps implicitly, this thesis **explicitly implem
 
 ---
 
-## 11. Relation to Later Stages
+## 9. Relation to Later Stages
 
 - Stage 1 uses clip-level tensors for anomaly scoring and memory modeling
 - Stage 2 uses clip inventories for MIL training and sampling
@@ -275,17 +222,15 @@ Stage 0 is foundational and is **not reimplemented** later.
 
 ---
 
-## 12. Stage 0 Completion Checklist
+## 10. Stage 0 Completion Checklist
 
 Stage 0 is complete when:
 - split counts match expected totals (1449 / 161 / 290)
-- decoding sanity passes
 - clip index is built for all 1900 videos
-- dataloader sanity returns valid `(3,16,224,224)` tensors
 
 ---
 
-## 13. Summary
+## 11. Summary
 
 Stage 0 converts raw UCF-Crime videos into a **reproducible, clip-based dataset** suitable for anomaly detection research.  
 It establishes the data integrity and preprocessing assumptions upon which the entire thesis pipeline is built.
